@@ -14,6 +14,19 @@ db.serialize(() => {
       createdAt TEXT NOT NULL
     )
   `);
+    db.run(`
+    CREATE TABLE IF NOT EXISTS Favorites (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      userId INTEGER NOT NULL,
+      videoId TEXT NOT NULL,
+      title TEXT NOT NULL,
+      thumbnailUrl TEXT,
+      position INTEGER DEFAULT 0,
+      createdAt TEXT NOT NULL,
+      UNIQUE(userId, videoId),
+      FOREIGN KEY (userId) REFERENCES Users(id)
+    )
+  `);
 });
 
 module.exports = db;
